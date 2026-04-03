@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the Mfunzi platform.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "tier": { "type": "integer", "enum": [1, 2, 3, 4] },
+        "tokenBalance": { "type": "number" },
+        "verificationStatus": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "idDocument": { "type": "string" },
+        "businessDocs": { "type": "string" }
+      }
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A financial event in the transaction ledger.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "type": { "type": "string" },
+        "status": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A marketplace item or service.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "vendorId": { "type": "string" }
+      }
+    },
+    "Vendor": {
+      "title": "Vendor",
+      "description": "A verified vendor in the Mfunzi Marketplace.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["retail", "logistics", "lender", "insurance"] },
+        "verificationStatus": { "type": "string" },
+        "rating": { "type": "number" },
+        "totalRatings": { "type": "integer" },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "terms": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "location": { "type": "string" },
+        "taxInfo": { "type": "string" },
+        "joinedAt": { "type": "string" }
+      }
+    },
+    "InsuranceQuote": {
+      "title": "InsuranceQuote",
+      "description": "A request for an insurance quote.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "details": { "type": "object", "description": "Specific details like item value, number of individuals, etc." },
+        "status": { "type": "string", "enum": ["pending", "quoted", "rejected"] },
+        "quoteAmount": { "type": "number" },
+        "timestamp": { "type": "string" }
+      }
+    },
+    "LoanApplication": {
+      "title": "LoanApplication",
+      "description": "An application for a loan.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "amount": { "type": "number" },
+        "duration": { "type": "string" },
+        "purpose": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "timestamp": { "type": "string" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "FinancialProduct": {
+      "title": "FinancialProduct",
+      "description": "A loan or insurance product offered by a vendor.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["loan", "insurance"] },
+        "vendorId": { "type": "string" },
+        "price": { "type": "number", "description": "Interest rate or premium amount" },
+        "terms": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "active", "rejected"] },
+        "metadata": { "type": "object", "description": "Specific fields for loans (duration, max amount) or insurance (coverage, deductible)" }
+      }
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "A discount or promotion code created by a vendor.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "value": { "type": "number" },
+        "vendorId": { "type": "string" },
+        "productId": { "type": "string" },
+        "active": { "type": "boolean" },
+        "expiryDate": { "type": "string" }
+      }
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "A user rating for a vendor.",
+      "type": "object",
+      "properties": {
+        "vendorId": { "type": "string" },
+        "userId": { "type": "string" },
+        "score": { "type": "integer" },
+        "comment": { "type": "string" },
+        "timestamp": { "type": "string" }
+      }
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "A request for tier upgrade.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "targetTier": { "type": "integer" },
+        "status": { "type": "string" },
+        "data": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/transactions/{txId}": { "schema": "Transaction", "description": "Global ledger" },
+    "/products/{productId}": { "schema": "Product", "description": "Marketplace items" },
+    "/financial_products/{productId}": { "schema": "FinancialProduct", "description": "Financial services products" },
+    "/verifications/{reqId}": { "schema": "VerificationRequest", "description": "Upgrade requests" },
+    "/users/{userId}/insurance_quotes/{quoteId}": { "schema": "InsuranceQuote", "description": "User insurance quote requests" },
+    "/users/{userId}/loan_applications/{appId}": { "schema": "LoanApplication", "description": "User loan applications" }
+  }
+}

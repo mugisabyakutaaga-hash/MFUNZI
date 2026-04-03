@@ -1,0 +1,9 @@
+{
+  "name": "Mfunzi",
+  "description": "Smart services ecosystem for trade, finance, and logistics in East Africa.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
